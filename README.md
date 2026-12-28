@@ -14,14 +14,16 @@
 
 ## Installation sur Windows
 
-### Option 1 — Via la Release GitHub (recommandé)
-Télécharge `sweep.exe` (ou le `.zip`) depuis la page **Releases** (ou les artefacts GitHub Actions) et lance dans PowerShell :
-```powershell
-.\install.ps1
-```
-Le script installe `sweep.exe` dans `%LOCALAPPDATA%\Programs\sweep` et l'ajoute automatiquement à ton `PATH` utilisateur.
+### Option 1 — Installeur graphique Windows `.exe` (le plus simple)
+Télécharge **`sweep-0.1.1-setup.exe`** depuis la page [**Releases GitHub**](https://github.com/nerox2013/sweep/releases/latest) et double-clique dessus.
+L'assistant installe `sweep.exe`, l'ajoute automatiquement à ton `PATH`, crée les raccourcis du menu Démarrer et ajoute un désinstalleur propre dans *Paramètres → Applications*.
 
-### Option 2 — Compilation locale sur Windows
+### Option 2 — En une ligne PowerShell
+```powershell
+irm https://raw.githubusercontent.com/nerox2013/sweep/main/install.ps1 | iex
+```
+
+### Option 3 — Compilation locale sur Windows
 ```powershell
 cargo build --release
 Copy-Item target\release\sweep.exe .

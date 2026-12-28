@@ -13,7 +13,7 @@ permissions:
 
 jobs:
   test-and-build-windows:
-    name: Build & Test (Windows MSVC)
+    name: Build & Test (Windows MSVC + NSIS Setup)
     runs-on: windows-latest
 
     steps:
@@ -32,20 +32,37 @@ jobs:
       - name: Build release binary (MSVC)
         run: cargo build --release
 
-      - name: Package Windows executable
+      - name: Build NSIS graphical installer (.exe)
         shell: pwsh
         run: |
+          $version = if ($env:GITHUB_REF_NAME -match '^v(.+)$') { $Matches[1] } else { "0.1.0" }
           New-Item -ItemType Directory -Force -Path dist | Out-Null
           Copy-Item target\release\sweep.exe dist\sweep.exe
           Copy-Item install.ps1 dist\install.ps1
           Compress-Archive -Path dist\sweep.exe, dist\install.ps1 -DestinationPath dist\sweep-windows-x86_64.zip -Force
 
-      - name: Upload Windows artifact
+          $makensis = (Get-Command makensis -ErrorAction SilentlyContinue)?.Source
+          if (-not $makensis -and (Test-Path "C:\Program Files (x86)\NSIS\makensis.exe")) {
+            $makensis = "C:\Program Files (x86)\NSIS\makensis.exe"
+          }
+          if (-not $makensis) {
+            choco install nsis -y --no-progress
+            $makensis = "C:\Program Files (x86)\NSIS\makensis.exe"
+          }
+
+          & $makensis `
+            "/DVERSION=$version" `
+            "/DSWEEP_EXE=../target/release/sweep.exe" `
+            "/DOUT_FILE=../dist/sweep-$version-setup.exe" `
+            installer/sweep.nsi
+
+      - name: Upload Windows artifacts
         uses: actions/upload-artifact@v4
         with:
           name: sweep-windows-x86_64
           path: |
             dist/sweep.exe
+            dist/sweep-*-setup.exe
             dist/sweep-windows-x86_64.zip
 
       - name: Publish GitHub Release on tag
@@ -54,5 +71,6 @@ jobs:
         with:
           files: |
             dist/sweep.exe
+            dist/sweep-*-setup.exe
             dist/sweep-windows-x86_64.zip
           generate_release_notes: true

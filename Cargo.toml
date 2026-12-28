@@ -1,6 +1,6 @@
 [package]
 name = "sweep"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2024"
 description = "Nettoyeur rapide et sûr de fichiers temporaires, caches, artefacts Rust, doublons et gros fichiers pour Windows"
 license = "MIT"
