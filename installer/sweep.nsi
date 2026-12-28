@@ -16,7 +16,7 @@ Unicode True
 !endif
 
 !define APP_NAME "sweep"
-!define APP_PUBLISHER "nerox2013"
+!define APP_PUBLISHER "sweep_dev"
 !define APP_URL "https://github.com/nerox2013/sweep"
 !define UNINST_KEY "Software\Microsoft\Windows\CurrentVersion\Uninstall\${APP_NAME}"
 

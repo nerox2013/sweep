@@ -15,7 +15,7 @@
 ## Installation sur Windows
 
 ### Option 1 — Installeur graphique Windows `.exe` (le plus simple)
-Télécharge **`sweep-0.1.1-setup.exe`** depuis la page [**Releases GitHub**](https://github.com/nerox2013/sweep/releases/latest) et double-clique dessus.
+Télécharge **`sweep-0.1.2-setup.exe`** depuis la page [**Releases GitHub**](https://github.com/nerox2013/sweep/releases/latest) et double-clique dessus.
 L'assistant installe `sweep.exe`, l'ajoute automatiquement à ton `PATH`, crée les raccourcis du menu Démarrer et ajoute un désinstalleur propre dans *Paramètres → Applications*.
 
 ### Option 2 — En une ligne PowerShell
