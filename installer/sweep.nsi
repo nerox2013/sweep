@@ -15,6 +15,14 @@ Unicode True
   !define OUT_FILE "../dist/sweep-${VERSION}-setup.exe"
 !endif
 
+!ifndef LICENSE_FILE
+  !define LICENSE_FILE "../LICENSE"
+!endif
+
+!ifndef README_FILE
+  !define README_FILE "../README.md"
+!endif
+
 !define APP_NAME "sweep"
 !define APP_PUBLISHER "sweep_dev"
 !define APP_URL "https://github.com/nerox2013/sweep"
@@ -46,7 +54,7 @@ VIAddVersionKey "LegalCopyright" "MIT License - ${APP_PUBLISHER}"
 !define MUI_FINISHPAGE_RUN_NOTCHECKED
 
 !insertmacro MUI_PAGE_WELCOME
-!insertmacro MUI_PAGE_LICENSE "../LICENSE"
+!insertmacro MUI_PAGE_LICENSE "${LICENSE_FILE}"
 !insertmacro MUI_PAGE_COMPONENTS
 !insertmacro MUI_PAGE_DIRECTORY
 !insertmacro MUI_PAGE_INSTFILES
@@ -67,8 +75,8 @@ Section "sweep (exécutable principal)" SecCore
 
   SetOutPath "$INSTDIR"
   File "${SWEEP_EXE}"
-  File "../LICENSE"
-  File "../README.md"
+  File "${LICENSE_FILE}"
+  File "${README_FILE}"
 
   WriteUninstaller "$INSTDIR\Uninstall.exe"
 
